@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Network check</title>
+<style>body{font:16px system-ui;margin:20px;max-width:560px}li{margin:6px 0}.ok{color:#0a7a2f}.no{color:#b00020}button{font:inherit;padding:8px 14px}</style></head>
+<body>
+<h1>Network check</h1>
+<p>If you can read this, this kind of page can be opened on this device. Below, the page tries to reach a few services that a progress-saving backend could use.</p>
+<ul id="r"></ul>
+<p><button id="go">Run the check again</button></p>
+<p id="note"></p>
+<script>
+var T=[["Cloudflare Workers (workers.dev)","https://workers.dev/"],["Supabase (supabase.co)","https://supabase.co/"],["Firebase (firebaseio.com)","https://firebaseio.com/"],["Google Firestore (googleapis.com)","https://firestore.googleapis.com/"],["GitHub API (api.github.com)","https://api.github.com/"]];
+function run(){var ul=document.getElementById("r");ul.innerHTML="";T.forEach(function(t){var li=document.createElement("li");li.textContent=t[0]+": checking...";ul.appendChild(li);
+var c=new AbortController(),to=setTimeout(function(){c.abort()},8000);
+fetch(t[1],{mode:"no-cors",signal:c.signal}).then(function(){clearTimeout(to);li.textContent=t[0]+": reachable";li.className="ok"}).catch(function(){clearTimeout(to);li.textContent=t[0]+": blocked or unreachable";li.className="no"})})}
+document.getElementById("go").onclick=run;run();
+try{localStorage.setItem("t","1");document.getElementById("note").textContent="Browser storage works here."}catch(e){document.getElementById("note").textContent="Browser storage is blocked here."}
+</script></body></html>
